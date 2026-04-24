@@ -1,0 +1,301 @@
+/* =========================
+        GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial;
+}
+
+body{
+    background:#0d1b2a;
+    color:white;
+}
+
+/* =========================
+        NAVBAR
+========================= */
+
+.Navigation{
+    width:100%;
+    height:60px;
+    background:#111;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.nav_box2{
+    display:flex;
+    gap:20px;
+}
+
+.nav_box2 a{
+    color:#0F8B8D;
+    transition:0.3s;
+}
+
+.nav_box2 a:hover{
+    color:#00B894;
+}
+
+/* =========================
+      MOBILE MENU
+========================= */
+
+.menu-panel{
+    position:fixed;
+    top:0;
+    left:-100%;
+    width:70%;
+    height:100%;
+    background:#1B262C;
+    transition:0.4s;
+    padding:20px;
+    z-index:1000;
+}
+
+.menu-panel.active{
+    left:0;
+}
+
+.menu-links{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.menu-links a{
+    color:#00B894;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    opacity:0;
+    pointer-events:none;
+}
+
+.overlay.active{
+    opacity:1;
+    pointer-events:all;
+}
+
+/* =========================
+        SECTION
+========================= */
+
+.sect_principale{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:40px;
+}
+
+/* =========================
+        CUBE STABLE
+========================= */
+/* =========================
+        CUBE 3D PRO
+========================= */
+
+.container_cube{
+    width: 220px;
+    height: 220px;
+
+    perspective: 800px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* cube */
+.cube{
+    position:relative;
+    width:120px;
+    height:120px;
+
+    transform-style:preserve-3d;
+
+    animation: rotateCube 6s infinite linear;
+}
+
+/* animation rotation */
+@keyframes rotateCube{
+    0%   { transform: rotateX(0deg) rotateY(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* faces */
+.face{
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:rgba(0,184,148,0.8);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+/* FRONT */
+.front{
+    transform: translateZ(60px);
+}
+
+/* BACK */
+.back{
+    transform: rotateY(180deg) translateZ(60px);
+}
+
+/* RIGHT */
+.right{
+    transform: rotateY(90deg) translateZ(60px);
+}
+
+/* LEFT */
+.left{
+    transform: rotateY(-90deg) translateZ(60px);
+}
+
+/* TOP */
+.top{
+    transform: rotateX(90deg) translateZ(60px);
+}
+
+/* BOTTOM */
+.bottom{
+    transform: rotateX(-90deg) translateZ(60px);
+}
+
+
+
+/* =========================
+        FORM
+========================= */
+
+.contact_card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:10px;
+}
+
+/* =========================
+        FOOTER
+========================= */
+
+/* =========================
+        FOOTER PRO
+========================= */
+
+footer{
+    width:100%;
+    background:#111;
+    color:white;
+    padding:60px 8%;
+    margin-top:50px;
+}
+
+/* layout */
+.footer_container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+}
+
+/* bloc */
+.footer_box{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* titre */
+.footer_box h3{
+    color:#00B894;
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+/* texte */
+.footer_box p{
+    color:#BBE1FA;
+    line-height:1.6;
+}
+
+/* liste */
+.footer_box ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer_box ul li{
+    margin-bottom:8px;
+    color:#BBE1FA;
+}
+
+/* liens */
+.footer_box ul li a{
+    color:#BBE1FA;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.footer_box ul li a:hover{
+    color:#00B894;
+    padding-left:6px;
+}
+
+/* bottom */
+.footer_bottom{
+    margin-top:40px;
+    text-align:center;
+    color:#777;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+}
+
+/* =========================
+        MOBILE FIX
+========================= */
+
+@media(max-width:768px){
+
+    .sect_principale{
+        flex-direction:column;
+        gap:40px;
+    }
+
+    .nav_box2{
+        display:none;
+    }
+
+    .btn_tog{
+        display:block;
+    }
+
+    .footer_container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .container_cube{
+        transform:scale(0.8) skewY(-15deg);
+    }
+    .container_cube{
+        transform: scale(0.7);
+        margin: auto;
+    }
+
+    .cube{
+        width:100px;
+        height:100px;
+    }
+
+    .face{
+        width:100px;
+        height:100px;
+    }
+}

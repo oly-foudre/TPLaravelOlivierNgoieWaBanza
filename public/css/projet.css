@@ -1,0 +1,254 @@
+:root{
+    --vert_fonce:#0F8B8D;
+    --vert_claire:#00B894;
+    --gris_claire:#F8F9FA;
+    --deep_space:#1B262C;
+    --Royal_Blue:#0F4C75;
+    --sky_focus:#3282B8;
+    --soft_cloud:#BBE1FA;
+}
+
+*{
+    font-family: Qinferly;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+}
+
+/* ================= BACKGROUND ================= */
+
+.container_principale{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    overflow:hidden;
+    background:radial-gradient(circle at bottom,#0d1b2a,#000814);
+}
+
+/* ================= NAV ================= */
+
+.Navigation{
+    width:100%;
+    height:50px;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    flex-direction:row;
+}
+
+.nav_box1{
+    width:10%;
+    margin-top:5px;
+}
+
+.nav_box2{
+    width:80%;
+    display:flex;
+    justify-content:space-around;
+}
+
+.nav_box2 a{
+    color:var(--vert_fonce);
+    margin-top:15px;
+}
+
+.nav_box3{
+    width:10%;
+    display:flex;
+    justify-content:center;
+}
+
+/* ================= OVERLAY ================= */
+
+.menu-panel,.btn_tog,.overlay{
+    display:none;
+}
+
+/* ================= SECTION CONTACT ================= */
+
+.sect_principale{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:80px;
+    min-height:80vh;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+/* ================= CUBE (VISIBLE + BIEN POSITIONNÉ) ================= */
+
+.Droite{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-width:300px;
+}
+
+.container_cube{
+    position:relative;
+    transform:scale(1.15) skewY(-20deg);
+    animation:rotateCube 6s linear infinite;
+}
+
+/* cubes */
+.cube{
+    position:relative;
+    margin:25px 0;
+}
+
+.cube:nth-child(2){
+    transform:translate(-50px,-50px);
+}
+
+.cube:nth-child(3){
+    transform:translate(50px,50px);
+}
+
+/* faces */
+.cube div{
+    position:absolute;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+    transform:translate(calc(-60px * var(--x)), calc(-60px * var(--y)));
+}
+
+.cube div span{
+    width:45px;
+    height:45px;
+    background:#dcdcdc;
+    display:inline-block;
+    border-radius:4px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* ================= FORM ================= */
+
+.gauche{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    min-width:300px;
+}
+
+.contact_card{
+    width:100%;
+    max-width:420px;
+    padding:40px;
+    border-radius:22px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.contact_card h2{
+    text-align:center;
+    color:#fff;
+    font-size:38px;
+    margin-bottom:30px;
+}
+
+/* form */
+.form_group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:15px;
+}
+
+.form_group label{
+    color:#BBE1FA;
+    margin-bottom:5px;
+}
+
+.form_group input,
+.form_group textarea,
+.form_group select{
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    background:rgba(255,255,255,0.08);
+    color:white;
+}
+
+/* button */
+.contact_card button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:var(--vert_claire);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact_card button:hover{
+    background:var(--vert_fonce);
+    transform:scale(1.03);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes rotateCube{
+    0%{ filter:hue-rotate(0deg); }
+    100%{ filter:hue-rotate(360deg); }
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    width:100%;
+    padding:60px 10%;
+    background:#111;
+    color:#fff;
+}
+
+.footer_container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.footer_box{
+    padding:20px;
+}
+
+.footer_box h3{
+    font-size:24px;
+    margin-bottom:15px;
+    background:linear-gradient(90deg,#0F8B8D,#cfcfcf);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:768px){
+
+    .sect_principale{
+        flex-direction:column;
+        gap:40px;
+    }
+
+    .container_cube{
+        transform:scale(1);
+    }
+
+    .cube div span{
+        width:35px;
+        height:35px;
+    }
+
+    .contact_card{
+        width:90%;
+    }
+}
